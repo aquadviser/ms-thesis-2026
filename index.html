@@ -6,595 +6,310 @@
 <title>MS Thesis 2026 — Aquadviser</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #f5f5f7;
-    --surface: #ffffff;
-    --surface-hover: #fbfbfd;
-    --border: #d2d2d7;
-    --border-light: #e8e8ed;
-    --text-1: #1d1d1f;
-    --text-2: #6e6e73;
-    --text-3: #aeaeb2;
-    --blue: #0071e3;
-    --blue-bg: #eef4ff;
-    --green: #30d158;
-    --green-bg: #eefbf1;
-    --red: #ff3b30;
-    --red-bg: #fff0ef;
-    --orange: #ff9500;
-    --orange-bg: #fffaf0;
-    --gray-bg: #f5f5f7;
-    --r: 16px;
-    --r-sm: 10px;
-  }
+:root{--bg:#f5f5f7;--surface:#fff;--border:#d2d2d7;--border-light:#e8e8ed;--text-1:#1d1d1f;--text-2:#6e6e73;--text-3:#aeaeb2;--blue:#0071e3;--blue-bg:#eef4ff;--green:#30d158;--green-bg:#eefbf1;--red:#ff3b30;--red-bg:#fff0ef;--orange:#ff9500;--orange-bg:#fffaf0;--gray-bg:#f5f5f7;--r:16px;--r-sm:10px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--text-1);-webkit-font-smoothing:antialiased;line-height:1.55}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'DM Sans', -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text-1);
-    -webkit-font-smoothing: antialiased;
-    line-height: 1.55;
-    min-height: 100vh;
-  }
+/* GATE */
+.overlay{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .4s,visibility .4s}
+.overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.gbox{background:var(--surface);border:1px solid var(--border-light);border-radius:20px;padding:44px 36px;text-align:center;max-width:460px;width:92%;box-shadow:0 8px 40px rgba(0,0,0,.08)}
+.gbox h2{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.gbox p{font-size:14px;color:var(--text-2);margin-bottom:24px}
+.groles{display:flex;flex-direction:column;gap:10px}
+.grole{display:flex;align-items:center;gap:14px;padding:16px 20px;border:1px solid var(--border-light);border-radius:var(--r-sm);cursor:pointer;transition:all .15s;background:var(--surface);text-align:left}
+.grole:hover{border-color:var(--blue);background:var(--blue-bg)}
+.grole .gi{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.grole .gn{font-size:15px;font-weight:600}
+.grole .gd{font-size:12px;color:var(--text-2);margin-top:2px}
+.sopt{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--border-light);border-radius:var(--r-sm);cursor:pointer;background:var(--surface);transition:all .15s;margin-bottom:8px}
+.sopt:hover{border-color:var(--blue);background:var(--blue-bg)}
+.sopt .sn{font-size:14px;font-weight:600}
+.sopt .st{font-size:11px;color:var(--text-2);margin-top:1px}
+.backl{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--blue);cursor:pointer;margin-bottom:16px;font-weight:500}
+.backl:hover{text-decoration:underline}
 
-  /* ── MASTHEAD ── */
-  .masthead {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border-light);
-    padding: 40px 0 36px;
-    text-align: center;
-  }
-  .masthead-inner { max-width: 800px; margin: 0 auto; padding: 0 24px; }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-3);
-    margin-bottom: 16px;
-  }
-  .brand-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--blue), var(--green));
-  }
-  h1 {
-    font-size: clamp(28px, 5vw, 40px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--text-1);
-    margin-bottom: 12px;
-  }
-  h1 .light { font-weight: 300; color: var(--text-3); }
-  .subtitle {
-    font-size: 15px;
-    color: var(--text-2);
-    max-width: 520px;
-    margin: 0 auto;
-  }
+/* MASTHEAD */
+.mast{background:var(--surface);border-bottom:1px solid var(--border-light);padding:28px 0 24px}
+.mast-in{max-width:1000px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.brand{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px}
+.brand-dot{width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--green))}
+h1{font-size:clamp(22px,4vw,30px);font-weight:700;letter-spacing:-.03em}
+h1 .lt{font-weight:300;color:var(--text-3)}
+.mright{display:flex;align-items:center;gap:10px}
+.rbadge{font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;text-transform:uppercase;letter-spacing:.04em}
+.rbadge.admin{background:var(--blue-bg);color:var(--blue)}
+.rbadge.student{background:var(--green-bg);color:var(--green)}
+.swbtn{font-family:inherit;font-size:12px;font-weight:500;color:var(--text-2);background:none;border:1px solid var(--border-light);border-radius:8px;padding:5px 14px;cursor:pointer;transition:all .15s}
+.swbtn:hover{border-color:var(--border);color:var(--text-1)}
 
-  /* ── CONTAINER ── */
-  .container { max-width: 960px; margin: 0 auto; padding: 32px 24px 80px; }
+/* CONTAINER */
+.con{max-width:1000px;margin:0 auto;padding:24px 24px 80px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:22px}
+.stat{background:var(--surface);border:1px solid var(--border-light);border-radius:var(--r-sm);padding:13px 14px;text-align:center}
+.stat-n{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:500;line-height:1;margin-bottom:2px}
+.stat-l{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3)}
+.stat.al{border-color:var(--red)}.stat.al .stat-n{color:var(--red)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--text-2);flex-wrap:wrap}
+.legend-i{display:flex;align-items:center;gap:5px}
+.ld{width:8px;height:8px;border-radius:3px}.ld.ai{background:var(--blue)}.ld.ch{background:var(--green)}
+.fils{display:flex;gap:3px;background:var(--surface);border:1px solid var(--border-light);border-radius:8px;padding:3px}
+.fb{font-family:inherit;font-size:12px;font-weight:500;border:none;border-radius:6px;padding:5px 13px;background:transparent;color:var(--text-2);cursor:pointer;transition:all .15s}
+.fb:hover{color:var(--text-1)}.fb.on{background:var(--text-1);color:#fff}
 
-  /* ── STATS ROW ── */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 10px;
-    margin-bottom: 28px;
-  }
-  .stat {
-    background: var(--surface);
-    border: 1px solid var(--border-light);
-    border-radius: var(--r-sm);
-    padding: 16px 18px;
-    text-align: center;
-    transition: border-color 0.2s;
-  }
-  .stat:hover { border-color: var(--border); }
-  .stat-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 22px;
-    font-weight: 500;
-    color: var(--text-1);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-  .stat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); }
-  .stat.alert { border-color: var(--red); }
-  .stat.alert .stat-num { color: var(--red); }
+/* TRACK SECTIONS */
+.tsec{margin-bottom:24px}
+.thdr{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.tico{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.tico.ai{background:var(--blue-bg);color:var(--blue)}.tico.ch{background:var(--green-bg);color:var(--green)}
+.ttl{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-2)}
 
-  /* ── LEGEND + FILTER ── */
-  .toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-  .legend {
-    display: flex;
-    gap: 20px;
-    font-size: 12px;
-    color: var(--text-2);
-    flex-wrap: wrap;
-  }
-  .legend-item { display: flex; align-items: center; gap: 6px; }
-  .legend-dot {
-    width: 8px; height: 8px; border-radius: 3px;
-  }
-  .legend-dot.ai { background: var(--blue); }
-  .legend-dot.chem { background: var(--green); }
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border-light);border-radius:var(--r);margin-bottom:8px;overflow:hidden;transition:all .2s}
+.card:hover{border-color:var(--border);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.card.hid{display:none}
+.card.tbd{border-style:dashed;opacity:.5}.card.tbd:hover{opacity:1}
+.card.mine{border-color:var(--blue);border-width:2px}
+.card-h{display:flex;align-items:center;gap:11px;padding:15px 20px;cursor:pointer;user-select:none;position:relative}
+.card-h::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.card.ai .card-h::before{background:var(--blue)}.card.chem .card-h::before{background:var(--green)}
+.chv{width:16px;height:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:transform .2s;color:var(--text-3)}
+.card.open .chv{transform:rotate(90deg)}
+.av{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.ai .av{background:var(--blue-bg);color:var(--blue)}.chem .av{background:var(--green-bg);color:var(--green)}
+.hi{flex:1;min-width:0}
+.hn{font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ht{font-size:11px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.hb{display:flex;gap:5px;flex-shrink:0;margin-left:8px;flex-wrap:wrap}
+.badge{font-size:9px;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:100px;text-transform:uppercase;white-space:nowrap}
+.badge.wk{background:var(--gray-bg);color:var(--text-2);font-family:'JetBrains Mono',monospace;text-transform:none}
+.badge.ap{background:var(--green-bg);color:var(--green)}
+.badge.pn{background:var(--orange-bg);color:var(--orange)}
+.badge.tb{background:var(--gray-bg);color:var(--text-3)}
+.badge.bl{background:var(--red-bg);color:var(--red)}
+.card-b{max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(.4,0,.2,1)}
+.card.open .card-b{max-height:900px}
+.binner{padding:0 20px 18px;border-top:1px solid var(--border-light)}
 
-  .filters {
-    display: flex;
-    gap: 3px;
-    background: var(--surface);
-    border: 1px solid var(--border-light);
-    border-radius: 8px;
-    padding: 3px;
-  }
-  .fbtn {
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 500;
-    border: none;
-    border-radius: 6px;
-    padding: 6px 14px;
-    background: transparent;
-    color: var(--text-2);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .fbtn:hover { color: var(--text-1); }
-  .fbtn.on { background: var(--text-1); color: #fff; }
+/* VIEW */
+.flds{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;padding-top:14px}
+.fl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-3);margin-bottom:3px}
+.fv{font-size:13px;line-height:1.5}.fv.em{color:var(--text-3);font-style:italic}
+.bbar{margin-top:12px;padding:8px 12px;border-radius:var(--r-sm);font-size:13px;font-weight:500;display:flex;align-items:flex-start;gap:6px}
+.bbar.has{background:var(--red-bg);color:var(--red);border-left:3px solid var(--red)}
+.bbar.clr{color:var(--text-3);font-size:12px;padding:4px 0 0;font-weight:400}
+.lrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+.ltag{font-size:11px;font-weight:500;color:var(--blue);background:var(--blue-bg);padding:3px 10px;border-radius:100px;text-decoration:none;transition:all .15s}
+.ltag:hover{background:var(--blue);color:#fff}
+.lupd{font-size:11px;color:var(--text-3);margin-top:6px}
+.tbd-m{padding:14px 20px 16px;border-top:1px solid var(--border-light);font-size:13px;color:var(--text-3);font-style:italic}
 
-  /* ── TRACK SECTION ── */
-  .track-section { margin-bottom: 32px; }
-  .track-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  .track-icon {
-    width: 28px; height: 28px; border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 700;
-  }
-  .track-icon.ai { background: var(--blue-bg); color: var(--blue); }
-  .track-icon.chem { background: var(--green-bg); color: var(--green); }
-  .track-title { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-2); }
+/* EDIT */
+.eform{padding:16px 0 2px}
+.egrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.ef label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-3);margin-bottom:4px}
+.ef textarea,.ef input,.ef select{width:100%;font-family:inherit;font-size:13px;border:1px solid var(--border-light);border-radius:8px;padding:9px 11px;color:var(--text-1);background:var(--gray-bg);transition:border-color .15s;resize:vertical}
+.ef textarea:focus,.ef input:focus,.ef select:focus{outline:none;border-color:var(--blue);background:#fff}
+.ef textarea{min-height:64px}
+.ef.full{grid-column:1/-1}
+.eact{display:flex;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-light);align-items:center}
+.bsv{font-family:inherit;font-size:13px;font-weight:600;background:var(--blue);color:#fff;border:none;border-radius:8px;padding:9px 22px;cursor:pointer;transition:all .15s}
+.bsv:hover{background:#005bb5}.bsv:disabled{opacity:.5;cursor:not-allowed}
+.bcn{font-family:inherit;font-size:13px;font-weight:500;background:none;color:var(--text-2);border:1px solid var(--border-light);border-radius:8px;padding:9px 18px;cursor:pointer;transition:all .15s}
+.bcn:hover{border-color:var(--border);color:var(--text-1)}
+.smsg{font-size:12px;color:var(--green);font-weight:500;margin-left:8px;opacity:0;transition:opacity .3s}
+.smsg.show{opacity:1}
+.bedit{font-family:inherit;font-size:13px;font-weight:600;background:var(--green);color:#fff;border:none;border-radius:8px;padding:9px 22px;cursor:pointer;transition:all .15s;margin-top:12px}
+.bedit:hover{background:#28b74b}
 
-  /* ── STUDENT CARD ── */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border-light);
-    border-radius: var(--r);
-    margin-bottom: 8px;
-    overflow: hidden;
-    transition: all 0.2s ease;
-    animation: rise 0.4s ease both;
-  }
-  .card:hover { border-color: var(--border); box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
-  .card.hidden { display: none; }
-  .card.tbd { border-style: dashed; opacity: 0.6; }
-  .card.tbd:hover { opacity: 1; }
-  @keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+/* LOADING */
+.lbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:2000;background:linear-gradient(90deg,var(--blue),var(--green));transform-origin:left;animation:lp 1.5s ease-in-out infinite}
+.lbar.done{opacity:0;transition:opacity .4s}
+@keyframes lp{0%,100%{transform:scaleX(.3)}50%{transform:scaleX(1)}}
 
-  /* Card header — always visible, clickable */
-  .card-head {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 18px 24px;
-    cursor: pointer;
-    user-select: none;
-    position: relative;
-  }
-  .card-head::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0; width: 3px;
-  }
-  .card.ai .card-head::before { background: var(--blue); }
-  .card.chem .card-head::before { background: var(--green); }
-
-  .chevron {
-    width: 20px; height: 20px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    transition: transform 0.2s ease;
-    color: var(--text-3);
-  }
-  .card.open .chevron { transform: rotate(90deg); }
-
-  .avatar-sm {
-    width: 34px; height: 34px; border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 600; flex-shrink: 0;
-  }
-  .ai .avatar-sm { background: var(--blue-bg); color: var(--blue); }
-  .chem .avatar-sm { background: var(--green-bg); color: var(--green); }
-
-  .head-info { flex: 1; min-width: 0; }
-  .head-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .head-thesis { font-size: 12px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
-
-  .head-badges { display: flex; gap: 6px; flex-shrink: 0; margin-left: 12px; }
-  .badge {
-    font-size: 10px; font-weight: 700; letter-spacing: 0.03em;
-    padding: 4px 10px; border-radius: 100px; text-transform: uppercase;
-  }
-  .badge.wk { background: var(--gray-bg); color: var(--text-2); font-family: 'JetBrains Mono', monospace; text-transform: none; }
-  .badge.approved { background: var(--green-bg); color: var(--green); }
-  .badge.pending { background: var(--orange-bg); color: var(--orange); }
-  .badge.tbd { background: var(--gray-bg); color: var(--text-3); }
-  .badge.has-blocker { background: var(--red-bg); color: var(--red); }
-
-  /* Card body — collapsible */
-  .card-body {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .card.open .card-body { max-height: 600px; }
-
-  .body-inner {
-    padding: 0 24px 22px 24px;
-    border-top: 1px solid var(--border-light);
-  }
-
-  .fields {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px 28px;
-    padding-top: 18px;
-  }
-  .field-label {
-    font-size: 10px; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.07em; color: var(--text-3); margin-bottom: 5px;
-  }
-  .field-val { font-size: 13px; color: var(--text-1); line-height: 1.5; }
-  .field-val.empty { color: var(--text-3); font-style: italic; }
-
-  .blocker-bar {
-    margin-top: 16px;
-    padding: 10px 14px;
-    border-radius: var(--r-sm);
-    font-size: 13px;
-    font-weight: 500;
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .blocker-bar.has {
-    background: var(--red-bg);
-    color: var(--red);
-    border-left: 3px solid var(--red);
-  }
-  .blocker-bar.clear {
-    color: var(--text-3);
-    font-size: 12px;
-    padding: 6px 0 0;
-    font-weight: 400;
-  }
-
-  .links-row {
-    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px;
-  }
-  .link-tag {
-    font-size: 11px; font-weight: 500;
-    color: var(--blue);
-    background: var(--blue-bg);
-    padding: 3px 10px;
-    border-radius: 100px;
-    text-decoration: none;
-    transition: all 0.15s;
-  }
-  .link-tag:hover { background: var(--blue); color: #fff; }
-
-  .tbd-msg {
-    padding: 16px 24px 20px;
-    border-top: 1px solid var(--border-light);
-    font-size: 13px;
-    color: var(--text-3);
-    font-style: italic;
-  }
-
-  /* ── EXPAND ALL ── */
-  .expand-all {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-family: inherit; font-size: 12px; font-weight: 500;
-    color: var(--text-2); background: none; border: none;
-    cursor: pointer; padding: 6px 0; margin-bottom: 16px;
-  }
-  .expand-all:hover { color: var(--text-1); }
-
-  /* ── FOOTER ── */
-  .footer {
-    margin-top: 48px;
-    padding: 24px;
-    border: 1px dashed var(--border);
-    border-radius: var(--r);
-    background: var(--surface);
-  }
-  .footer-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin-bottom: 10px; }
-  .footer p { font-size: 12px; color: var(--text-2); line-height: 1.7; }
-  .footer code {
-    background: var(--gray-bg); padding: 1px 6px; border-radius: 4px;
-    font-family: 'JetBrains Mono', monospace; font-size: 11px;
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 640px) {
-    .fields { grid-template-columns: 1fr; }
-    .head-badges { flex-direction: column; gap: 4px; }
-    .stats { grid-template-columns: repeat(3, 1fr); }
-    .toolbar { flex-direction: column; align-items: flex-start; }
-    .card-head { padding: 14px 16px; gap: 10px; }
-    .body-inner { padding: 0 16px 18px; }
-    .head-thesis { display: none; }
-  }
-
-  /* ── PRINT ── */
-  @media print {
-    body { background: #fff; }
-    .card-body { max-height: none !important; }
-    .filters, .expand-all, .footer { display: none; }
-    .card { break-inside: avoid; border: 1px solid #ddd; }
-  }
+@media(max-width:640px){.flds,.egrid{grid-template-columns:1fr}.hb{flex-direction:column;gap:3px}.stats{grid-template-columns:repeat(3,1fr)}.toolbar{flex-direction:column;align-items:flex-start}.mast-in{flex-direction:column;align-items:flex-start}.ht{display:none}.ef.full{grid-column:1}}
+@media print{body{background:#fff}.card-b{max-height:none!important}.fils,.overlay,.swbtn,.eact{display:none}.card{break-inside:avoid}}
 </style>
 </head>
 <body>
+<div class="lbar" id="lb"></div>
 
-<!-- MASTHEAD -->
-<header class="masthead">
-  <div class="masthead-inner">
-    <div class="brand"><span class="brand-dot"></span> Aquadviser</div>
-    <h1>MS Thesis 2026 <span class="light">Tracker</span></h1>
-    <p class="subtitle">One view. All students. Under 5 minutes. Weekly status for the combined AI + Chemistry internship program.</p>
-  </div>
-</header>
-
-<div class="container">
-
-  <!-- STATS -->
-  <div class="stats" id="stats"></div>
-
-  <!-- TOOLBAR -->
-  <div class="toolbar">
-    <div class="legend">
-      <div class="legend-item"><span class="legend-dot ai"></span> ⚡ AI / Software</div>
-      <div class="legend-item"><span class="legend-dot chem"></span> ⚗️ Chemistry / Water</div>
-      <div class="legend-item"><span style="color:var(--red)">●</span> Blocker</div>
-    </div>
-    <div class="filters">
-      <button class="fbtn on" onclick="filter('all',this)">All</button>
-      <button class="fbtn" onclick="filter('ai',this)">⚡ AI</button>
-      <button class="fbtn" onclick="filter('chem',this)">⚗️ Chem</button>
-      <button class="fbtn" onclick="filter('blocker',this)">🔴 Blockers</button>
+<!-- ROLE GATE -->
+<div class="overlay" id="gate">
+  <div class="gbox">
+    <h2>MS Thesis 2026</h2>
+    <p>Choose how you want to access the tracker.</p>
+    <div class="groles">
+      <div class="grole" onclick="pickRole('admin')">
+        <div class="gi" style="background:var(--blue-bg);color:var(--blue)">👁</div>
+        <div><div class="gn">Director / Stakeholder</div><div class="gd">View all students, track progress and blockers</div></div>
+      </div>
+      <div class="grole" onclick="pickRole('student')">
+        <div class="gi" style="background:var(--green-bg);color:var(--green)">✏️</div>
+        <div><div class="gn">Student</div><div class="gd">Submit your weekly update</div></div>
+      </div>
     </div>
   </div>
-
-  <!-- EXPAND TOGGLE -->
-  <button class="expand-all" id="expandBtn" onclick="toggleAll()">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-    <span id="expandLabel">Expand all</span>
-  </button>
-
-  <!-- AI TRACK -->
-  <div class="track-section" data-track="ai">
-    <div class="track-header">
-      <div class="track-icon ai">⚡</div>
-      <div class="track-title">AI Engineering Track</div>
-    </div>
-    <div id="aiCards"></div>
-  </div>
-
-  <!-- CHEM TRACK -->
-  <div class="track-section" data-track="chem">
-    <div class="track-header">
-      <div class="track-icon chem">⚗️</div>
-      <div class="track-title">Chemical Engineering Track</div>
-    </div>
-    <div id="chemCards"></div>
-  </div>
-
-  <!-- SCHEMA REFERENCE -->
-  <div class="footer">
-    <div class="footer-title">📐 Notion Database Schema</div>
-    <p>
-      Properties: <code>Thesis Title</code> <code>Owner</code> <code>Track</code> (AI ⚡ / Chem ⚗️) <code>Week #</code> <code>This Week Objective</code> <code>Work Done</code> <code>Blocker</code> <code>Next Week Plan</code> <code>Links</code> <code>Review Status</code> (Approved 🟢 / Pending 🟡 / TBD ⚫)<br><br>
-      Recommended views: <strong>Table</strong> grouped by Track · <strong>Board</strong> by Review Status · <strong>Calendar</strong> by Week
-    </p>
-  </div>
-
 </div>
 
-<script>
-const DATA = [
-  {
-    name: "Chayma Alabdi", track: "ai", symbol: "⚡",
-    thesis: "Data ingestion & tag classification pipeline for plant datasets",
-    week: 3, status: "approved",
-    objective: "Build CSV/JSON ingestion module with auto-tag detection",
-    done: "Completed schema parser for DuPont & Hydranautics formats. Unit tests passing.",
-    blocker: "",
-    next: "Integrate tag classification model v1. Deploy to staging.",
-    links: ["GitHub Repo", "Schema Doc"]
-  },
-  {
-    name: "Abderrahmane Dbaibigh", track: "ai", symbol: "⚡",
-    thesis: "Self-hosted AI sales agent with human approval before sending",
-    week: 3, status: "pending",
-    objective: "Set up LLM orchestration layer with approval queue",
-    done: "Deployed local LLM. Built basic prompt chain for outreach drafts.",
-    blocker: "Waiting on CRM API credentials from admin",
-    next: "Wire approval UI and email sending module.",
-    links: ["GitHub Repo"]
-  },
-  {
-    name: "Soukaïna Lgrini", track: "ai", symbol: "⚡",
-    thesis: "RO modeling & interactive design logic — pressure, recovery, energy",
-    week: 3, status: "approved",
-    objective: "Implement core thermodynamic equations in Python module",
-    done: "Pressure-drop and recovery models validated against DuPont ROSA.",
-    blocker: "",
-    next: "Add energy consumption model. Start API layer.",
-    links: ["GitHub Repo", "Validation Report"]
-  },
-  {
-    name: "Oussama El Azzouzi", track: "ai", symbol: "⚡",
-    thesis: "Dynamic reverse-engineering RO sandbox — real-time input/output variation",
-    week: 3, status: "pending",
-    objective: "Build inverse calculation engine from output specs to inputs",
-    done: "Reverse solver prototype working for single-stage systems.",
-    blocker: "Need multi-stage RO reference data from chemical team",
-    next: "Extend solver to 2-stage. Add constraint validation.",
-    links: ["GitHub Repo"]
-  },
-  {
-    name: "Soufiane Ziade", track: "ai", symbol: "⚡",
-    thesis: "RO interactive sandbox — simulator-backed exploration tool",
-    week: 3, status: "approved",
-    objective: "Design UI wireframes and connect to simulation backend",
-    done: "Wireframes approved. REST API scaffolding done.",
-    blocker: "",
-    next: "Build React dashboard with live parameter sliders.",
-    links: ["Figma", "GitHub Repo"]
-  },
-  {
-    name: "Chemical Eng. Student 1", track: "chem", symbol: "⚗️",
-    thesis: "Pretreatment chemistry & water quality analysis",
-    week: null, status: "tbd", tbd: true,
-    objective: "", done: "", blocker: "", next: "", links: []
-  },
-  {
-    name: "Chemical Eng. Student 2", track: "chem", symbol: "⚗️",
-    thesis: "Membrane fouling & cleaning protocols",
-    week: null, status: "tbd", tbd: true,
-    objective: "", done: "", blocker: "", next: "", links: []
-  },
-  {
-    name: "Chemical Eng. Student 3", track: "chem", symbol: "⚗️",
-    thesis: "Feed water characterization for AI model training",
-    week: null, status: "tbd", tbd: true,
-    objective: "", done: "", blocker: "", next: "", links: []
-  }
+<!-- STUDENT SELECT -->
+<div class="overlay hidden" id="ssel">
+  <div class="gbox" style="max-width:500px">
+    <div class="backl" onclick="backGate()">← Back</div>
+    <h2>Who are you?</h2>
+    <p>Select your name to edit your update.</p>
+    <div id="slist"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<header class="mast">
+  <div class="mast-in">
+    <div><div class="brand"><span class="brand-dot"></span>Aquadviser</div><h1>MS Thesis 2026 <span class="lt">Tracker</span></h1></div>
+    <div class="mright"><span class="rbadge" id="rb"></span><button class="swbtn" onclick="switchRole()">Switch</button></div>
+  </div>
+</header>
+<div class="con">
+  <div class="stats" id="stats"></div>
+  <div class="toolbar">
+    <div class="legend">
+      <div class="legend-i"><span class="ld ai"></span>⚡ AI</div>
+      <div class="legend-i"><span class="ld ch"></span>⚗️ Chem</div>
+      <div class="legend-i"><span style="color:var(--red)">●</span> Blocker</div>
+    </div>
+    <div class="fils">
+      <button class="fb on" onclick="filt('all',this)">All</button>
+      <button class="fb" onclick="filt('ai',this)">⚡ AI</button>
+      <button class="fb" onclick="filt('chem',this)">⚗️ Chem</button>
+      <button class="fb" onclick="filt('blocker',this)">🔴 Blockers</button>
+    </div>
+  </div>
+  <div class="tsec" data-track="ai"><div class="thdr"><div class="tico ai">⚡</div><div class="ttl">AI Engineering Track</div></div><div id="aiC"></div></div>
+  <div class="tsec" data-track="chem"><div class="thdr"><div class="tico ch">⚗️</div><div class="ttl">Chemical Engineering Track</div></div><div id="chC"></div></div>
+</div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
+import{getDatabase,ref,set,onValue}from"https://www.gstatic.com/firebasejs/11.8.1/firebase-database.js";
+
+// ████████████████████████████████████████████████████████████
+// ██  PASTE YOUR FIREBASE CONFIG BELOW — SEE SETUP GUIDE   ██
+// ████████████████████████████████████████████████████████████
+const firebaseConfig={
+  apiKey:"AIzaSyDjSGPYtl5LFlSJDhdp2_0dEYtBhbt6tKA",
+  authDomain:"aquadviser-thesis-2026.firebaseapp.com",
+  databaseURL:"https://aquadviser-thesis-2026-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"aquadviser-thesis-2026",
+  storageBucket:"aquadviser-thesis-2026.firebasestorage.app",
+  messagingSenderId:"913164829195",
+  appId:"1:913164829195:web:8f9f4e310389ff99493d0e"
+};
+// ████████████████████████████████████████████████████████████
+
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+
+const DEFAULTS=[
+  {id:"chayma",name:"Chayma Alabdi",track:"ai",sym:"⚡",thesis:"Data ingestion & tag classification pipeline for plant datasets",week:0,status:"pending",objective:"",done:"",blocker:"",next:"",links:"",updatedAt:""},
+  {id:"abderrahmane",name:"Abderrahmane Dbaibigh",track:"ai",sym:"⚡",thesis:"Self-hosted AI sales agent with human approval before sending",week:0,status:"pending",objective:"",done:"",blocker:"",next:"",links:"",updatedAt:""},
+  {id:"soukaina",name:"Soukaïna Lgrini",track:"ai",sym:"⚡",thesis:"RO modeling & interactive design logic — pressure, recovery, energy",week:0,status:"pending",objective:"",done:"",blocker:"",next:"",links:"",updatedAt:""},
+  {id:"oussama",name:"Oussama El Azzouzi",track:"ai",sym:"⚡",thesis:"Dynamic reverse-engineering RO sandbox — real-time input/output variation",week:0,status:"pending",objective:"",done:"",blocker:"",next:"",links:"",updatedAt:""},
+  {id:"soufiane",name:"Soufiane Ziade",track:"ai",sym:"⚡",thesis:"RO interactive sandbox — simulator-backed exploration tool",week:0,status:"pending",objective:"",done:"",blocker:"",next:"",links:"",updatedAt:""},
+  {id:"chem1",name:"Chemical Eng. Student 1",track:"chem",sym:"⚗️",thesis:"Pretreatment chemistry & water quality analysis",week:0,status:"tbd",objective:"",done:"",blocker:"",next:"",links:"",tbd:true,updatedAt:""},
+  {id:"chem2",name:"Chemical Eng. Student 2",track:"chem",sym:"⚗️",thesis:"Membrane fouling & cleaning protocols",week:0,status:"tbd",objective:"",done:"",blocker:"",next:"",links:"",tbd:true,updatedAt:""},
+  {id:"chem3",name:"Chemical Eng. Student 3",track:"chem",sym:"⚗️",thesis:"Feed water characterization for AI model training",week:0,status:"tbd",objective:"",done:"",blocker:"",next:"",links:"",tbd:true,updatedAt:""}
 ];
 
-// ── RENDER ──
-function renderStats() {
-  const b = DATA.filter(s => s.blocker).length;
-  const p = DATA.filter(s => s.status === 'pending').length;
-  document.getElementById('stats').innerHTML = `
-    <div class="stat"><div class="stat-num">${DATA.length}</div><div class="stat-label">Students</div></div>
-    <div class="stat"><div class="stat-num">${DATA.filter(s=>s.track==='ai').length}</div><div class="stat-label">⚡ AI</div></div>
-    <div class="stat"><div class="stat-num">${DATA.filter(s=>s.track==='chem').length}</div><div class="stat-label">⚗️ Chemistry</div></div>
-    <div class="stat ${b?'alert':''}"><div class="stat-num">${b}</div><div class="stat-label">Blockers</div></div>
-    <div class="stat"><div class="stat-num">${p}</div><div class="stat-label">Pending</div></div>
-    <div class="stat"><div class="stat-num">${DATA.filter(s=>s.status==='approved').length}</div><div class="stat-label">Approved</div></div>
-  `;
+let S=[...DEFAULTS],role=null,myId=null,editId=null;
+const sRef=ref(db,'students');
+
+onValue(sRef,snap=>{
+  const d=snap.val();
+  if(d){S=DEFAULTS.map(def=>{const sv=d[def.id];return sv?{...def,...sv}:def})}
+  else{const seed={};DEFAULTS.forEach(s=>{seed[s.id]=s});set(sRef,seed);S=[...DEFAULTS]}
+  document.getElementById('lb').classList.add('done');
+  renderAll();
+},{onlyOnce:false});
+
+async function save(id,u){u.updatedAt=new Date().toISOString();await set(ref(db,`students/${id}`),{...S.find(s=>s.id===id),...u})}
+
+window.pickRole=r=>{role=r;if(r==='admin'){hide('gate');document.getElementById('rb').textContent='👁 Director';document.getElementById('rb').className='rbadge admin';renderAll()}else{hide('gate');show('ssel');renderSList()}};
+window.backGate=()=>{hide('ssel');show('gate')};
+window.pickStudent=id=>{myId=id;hide('ssel');const s=S.find(x=>x.id===id);document.getElementById('rb').textContent='✏️ '+s.name;document.getElementById('rb').className='rbadge student';renderAll();setTimeout(()=>{const c=document.querySelector(`[data-id="${id}"]`);if(c){c.classList.add('open');c.scrollIntoView({behavior:'smooth',block:'center'})}},300)};
+window.switchRole=()=>{role=null;myId=null;editId=null;show('gate');renderAll()};
+window.togCard=h=>h.closest('.card').classList.toggle('open');
+window.startEdit=id=>{editId=id;renderAll();setTimeout(()=>{const c=document.querySelector(`[data-id="${id}"]`);if(c){c.classList.add('open');c.scrollIntoView({behavior:'smooth',block:'center'})}},100)};
+window.cancelEdit=()=>{editId=null;renderAll()};
+window.doSave=async id=>{
+  const btn=document.querySelector(`[data-id="${id}"] .bsv`);btn.disabled=true;btn.textContent='Saving...';
+  const u={week:parseInt(document.getElementById(`ew-${id}`).value)||0,status:document.getElementById(`es-${id}`).value,objective:document.getElementById(`eo-${id}`).value.trim(),done:document.getElementById(`ed-${id}`).value.trim(),blocker:document.getElementById(`eb-${id}`).value.trim(),next:document.getElementById(`en-${id}`).value.trim(),links:document.getElementById(`el-${id}`).value.trim()};
+  try{await save(id,u);const m=document.getElementById(`sm-${id}`);if(m){m.classList.add('show');setTimeout(()=>m.classList.remove('show'),2000)}editId=null}catch(e){alert('Save failed. Check connection.');btn.disabled=false;btn.textContent='💾 Save'}
+};
+window.filt=(t,btn)=>{document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.querySelectorAll('.card').forEach(c=>{const tr=c.dataset.track,bl=c.dataset.blocker==='1';let sh=t==='all'||(t==='ai'&&tr==='ai')||(t==='chem'&&tr==='chem')||(t==='blocker'&&bl);c.classList.toggle('hid',!sh)});document.querySelectorAll('.tsec').forEach(s=>{s.style.display=(t==='all'||t==='blocker'||s.dataset.track===t)?'':'none'})};
+
+function hide(id){document.getElementById(id).classList.add('hidden')}
+function show(id){document.getElementById(id).classList.remove('hidden')}
+
+function renderSList(){
+  document.getElementById('slist').innerHTML=S.filter(s=>!s.tbd).map(s=>`
+    <div class="sopt" onclick="pickStudent('${s.id}')">
+      <div class="av" style="background:${s.track==='ai'?'var(--blue-bg)':'var(--green-bg)'};color:${s.track==='ai'?'var(--blue)':'var(--green)'}">${s.sym}</div>
+      <div><div class="sn">${s.name}</div><div class="st">${s.thesis}</div></div>
+    </div>`).join('');
 }
 
-function card(s, i) {
-  const st = s.status === 'approved' ? '<span class="badge approved">Approved</span>'
-           : s.status === 'pending' ? '<span class="badge pending">Pending</span>'
-           : '<span class="badge tbd">TBD</span>';
-  const bl = s.blocker ? '<span class="badge has-blocker">Blocker</span>' : '';
+function renderAll(){renderStats();renderCards()}
 
-  return `
-  <div class="card ${s.track} ${s.tbd?'tbd':''}" data-track="${s.track}" data-blocker="${s.blocker?1:0}" style="animation-delay:${i*0.04}s">
-    <div class="card-head" onclick="toggle(this)">
-      <span class="chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></span>
-      <div class="avatar-sm">${s.symbol}</div>
-      <div class="head-info">
-        <div class="head-name">${s.name}</div>
-        <div class="head-thesis">${s.thesis}</div>
-      </div>
-      <div class="head-badges">
-        ${s.week ? `<span class="badge wk">W${s.week}</span>` : ''}
-        ${bl}${st}
-      </div>
+function renderStats(){
+  const b=S.filter(s=>s.blocker).length,p=S.filter(s=>s.status==='pending').length,a=S.filter(s=>s.status==='approved').length;
+  document.getElementById('stats').innerHTML=`
+    <div class="stat"><div class="stat-n">${S.length}</div><div class="stat-l">Students</div></div>
+    <div class="stat"><div class="stat-n">${S.filter(s=>s.track==='ai').length}</div><div class="stat-l">⚡ AI</div></div>
+    <div class="stat"><div class="stat-n">${S.filter(s=>s.track==='chem').length}</div><div class="stat-l">⚗️ Chem</div></div>
+    <div class="stat ${b?'al':''}"><div class="stat-n">${b}</div><div class="stat-l">Blockers</div></div>
+    <div class="stat"><div class="stat-n">${p}</div><div class="stat-l">Pending</div></div>
+    <div class="stat"><div class="stat-n">${a}</div><div class="stat-l">Approved</div></div>`;
+}
+
+function crd(s,i){
+  const isMine=role==='student'&&s.id===myId,isEdit=editId===s.id;
+  const stb=s.status==='approved'?'<span class="badge ap">Approved</span>':s.status==='pending'?'<span class="badge pn">Pending</span>':'<span class="badge tb">TBD</span>';
+  const blb=s.blocker?'<span class="badge bl">Blocker</span>':'';
+  const upd=s.updatedAt?new Date(s.updatedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+  let body;
+  if(s.tbd){body=`<div class="tbd-m">💬 Awaiting student confirmation and thesis assignment.</div>`}
+  else if(isEdit){body=`<div class="binner"><div class="eform"><div class="egrid">
+    <div class="ef"><label>Week #</label><input type="number" id="ew-${s.id}" value="${s.week||''}" min="0" max="52" placeholder="e.g. 3"></div>
+    <div class="ef"><label>Status</label><select id="es-${s.id}"><option value="pending" ${s.status==='pending'?'selected':''}>🟡 Pending</option><option value="approved" ${s.status==='approved'?'selected':''}>🟢 Approved</option></select></div>
+    <div class="ef full"><label>This Week Objective</label><textarea id="eo-${s.id}" placeholder="What are you aiming to achieve?">${s.objective||''}</textarea></div>
+    <div class="ef full"><label>Work Done</label><textarea id="ed-${s.id}" placeholder="What did you complete?">${s.done||''}</textarea></div>
+    <div class="ef full"><label>Blocker</label><textarea id="eb-${s.id}" placeholder="Any blocker? Leave empty if none.">${s.blocker||''}</textarea></div>
+    <div class="ef full"><label>Next Week Plan</label><textarea id="en-${s.id}" placeholder="What will you work on next?">${s.next||''}</textarea></div>
+    <div class="ef full"><label>Links (comma-separated URLs)</label><input type="text" id="el-${s.id}" value="${s.links||''}" placeholder="https://github.com/..., https://docs.google.com/..."></div>
+  </div><div class="eact"><button class="bsv" onclick="doSave('${s.id}')">💾 Save</button><button class="bcn" onclick="cancelEdit()">Cancel</button><span class="smsg" id="sm-${s.id}">✓ Saved!</span></div></div></div>`}
+  else{
+    let lks=s.links?s.links.split(',').map(l=>l.trim()).filter(Boolean):[];
+    let lhtml=lks.length?`<div class="lrow">${lks.map(l=>{try{return`<a href="${l}" target="_blank" class="ltag">${new URL(l).hostname.replace('www.','')}</a>`}catch(e){return`<a href="${l}" target="_blank" class="ltag">${l}</a>`}}).join('')}</div>`:'<div class="fv em">— no links</div>';
+    body=`<div class="binner"><div class="flds">
+      <div><div class="fl">This Week Objective</div><div class="fv ${!s.objective?'em':''}">${s.objective||'— not yet submitted'}</div></div>
+      <div><div class="fl">Work Done</div><div class="fv ${!s.done?'em':''}">${s.done||'— not yet submitted'}</div></div>
+      <div><div class="fl">Next Week Plan</div><div class="fv ${!s.next?'em':''}">${s.next||'— not yet submitted'}</div></div>
+      <div><div class="fl">Links</div>${lhtml}</div>
     </div>
-    <div class="card-body">
-      ${s.tbd ? `<div class="tbd-msg">💬 Awaiting student confirmation and thesis topic assignment.</div>` : `
-      <div class="body-inner">
-        <div class="fields">
-          <div><div class="field-label">This Week Objective</div><div class="field-val">${s.objective||'<span class="empty">—</span>'}</div></div>
-          <div><div class="field-label">Work Done</div><div class="field-val">${s.done||'<span class="empty">—</span>'}</div></div>
-          <div><div class="field-label">Next Week Plan</div><div class="field-val">${s.next||'<span class="empty">—</span>'}</div></div>
-          <div>
-            <div class="field-label">Links</div>
-            ${s.links.length ? `<div class="links-row">${s.links.map(l=>`<a href="#" class="link-tag">${l}</a>`).join('')}</div>` : '<div class="field-val empty">—</div>'}
-          </div>
-        </div>
-        ${s.blocker
-          ? `<div class="blocker-bar has">⚠️ ${s.blocker}</div>`
-          : `<div class="blocker-bar clear">✅ No blockers</div>`
-        }
-      </div>`}
-    </div>
-  </div>`;
+    ${s.blocker?`<div class="bbar has">⚠️ ${s.blocker}</div>`:`<div class="bbar clr">✅ No blockers</div>`}
+    ${upd?`<div class="lupd">Last updated: ${upd}</div>`:''}
+    ${isMine?`<button class="bedit" onclick="startEdit('${s.id}')">✏️ Edit my update</button>`:''}</div>`}
+  return`<div class="card ${s.track} ${s.tbd?'tbd':''} ${isMine?'mine':''} ${(isEdit||(s.blocker&&role==='admin'))?'open':''}" data-id="${s.id}" data-track="${s.track}" data-blocker="${s.blocker?1:0}" style="animation-delay:${i*.04}s">
+    <div class="card-h" onclick="togCard(this)"><span class="chv"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></span><div class="av">${s.sym}</div><div class="hi"><div class="hn">${s.name}${isMine?' (you)':''}</div><div class="ht">${s.thesis}</div></div><div class="hb">${s.week?`<span class="badge wk">W${s.week}</span>`:''}${blb}${stb}</div></div>
+    <div class="card-b">${body}</div></div>`;
 }
 
-function render() {
-  document.getElementById('aiCards').innerHTML = DATA.filter(s=>s.track==='ai').map((s,i)=>card(s,i)).join('');
-  document.getElementById('chemCards').innerHTML = DATA.filter(s=>s.track==='chem').map((s,i)=>card(s,i+5)).join('');
+function renderCards(){
+  const ai=S.filter(s=>s.track==='ai'),ch=S.filter(s=>s.track==='chem');
+  document.getElementById('aiC').innerHTML=ai.map((s,i)=>crd(s,i)).join('');
+  document.getElementById('chC').innerHTML=ch.map((s,i)=>crd(s,i+ai.length)).join('');
 }
-
-// ── INTERACTIONS ──
-function toggle(head) {
-  head.closest('.card').classList.toggle('open');
-}
-
-let allOpen = false;
-function toggleAll() {
-  allOpen = !allOpen;
-  document.querySelectorAll('.card:not(.hidden)').forEach(c => {
-    c.classList.toggle('open', allOpen);
-  });
-  document.getElementById('expandLabel').textContent = allOpen ? 'Collapse all' : 'Expand all';
-}
-
-function filter(type, btn) {
-  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('on'));
-  btn.classList.add('on');
-
-  document.querySelectorAll('.card').forEach(c => {
-    const t = c.dataset.track;
-    const b = c.dataset.blocker === '1';
-    let show = true;
-    if (type === 'ai') show = t === 'ai';
-    else if (type === 'chem') show = t === 'chem';
-    else if (type === 'blocker') show = b;
-    c.classList.toggle('hidden', !show);
-  });
-
-  // Show/hide track sections
-  document.querySelectorAll('.track-section').forEach(s => {
-    const t = s.dataset.track;
-    if (type === 'all') s.style.display = '';
-    else if (type === 'blocker') s.style.display = '';
-    else s.style.display = t === type ? '' : 'none';
-  });
-}
-
-// ── INIT ──
-renderStats();
-render();
-
-// Auto-open cards with blockers
-setTimeout(() => {
-  document.querySelectorAll('.card').forEach(c => {
-    if (c.dataset.blocker === '1') c.classList.add('open');
-  });
-}, 500);
 </script>
-
 </body>
 </html>
