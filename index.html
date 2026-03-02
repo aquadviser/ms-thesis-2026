@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS Thesis 2026 — Aquadviser</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --surface-hover: #fbfbfd;
+    --border: #d2d2d7;
+    --border-light: #e8e8ed;
+    --text-1: #1d1d1f;
+    --text-2: #6e6e73;
+    --text-3: #aeaeb2;
+    --blue: #0071e3;
+    --blue-bg: #eef4ff;
+    --green: #30d158;
+    --green-bg: #eefbf1;
+    --red: #ff3b30;
+    --red-bg: #fff0ef;
+    --orange: #ff9500;
+    --orange-bg: #fffaf0;
+    --gray-bg: #f5f5f7;
+    --r: 16px;
+    --r-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text-1);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-light);
+    padding: 40px 0 36px;
+    text-align: center;
+  }
+  .masthead-inner { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 16px;
+  }
+  .brand-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--green));
+  }
+  h1 {
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-1);
+    margin-bottom: 12px;
+  }
+  h1 .light { font-weight: 300; color: var(--text-3); }
+  .subtitle {
+    font-size: 15px;
+    color: var(--text-2);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* ── CONTAINER ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* ── STATS ROW ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--r-sm);
+    padding: 16px 18px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .stat:hover { border-color: var(--border); }
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-1);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); }
+  .stat.alert { border-color: var(--red); }
+  .stat.alert .stat-num { color: var(--red); }
+
+  /* ── LEGEND + FILTER ── */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .legend {
+    display: flex;
+    gap: 20px;
+    font-size: 12px;
+    color: var(--text-2);
+    flex-wrap: wrap;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-dot {
+    width: 8px; height: 8px; border-radius: 3px;
+  }
+  .legend-dot.ai { background: var(--blue); }
+  .legend-dot.chem { background: var(--green); }
+
+  .filters {
+    display: flex;
+    gap: 3px;
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 3px;
+  }
+  .fbtn {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 14px;
+    background: transparent;
+    color: var(--text-2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .fbtn:hover { color: var(--text-1); }
+  .fbtn.on { background: var(--text-1); color: #fff; }
+
+  /* ── TRACK SECTION ── */
+  .track-section { margin-bottom: 32px; }
+  .track-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .track-icon {
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .track-icon.ai { background: var(--blue-bg); color: var(--blue); }
+  .track-icon.chem { background: var(--green-bg); color: var(--green); }
+  .track-title { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-2); }
+
+  /* ── STUDENT CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--r);
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    animation: rise 0.4s ease both;
+  }
+  .card:hover { border-color: var(--border); box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+  .card.hidden { display: none; }
+  .card.tbd { border-style: dashed; opacity: 0.6; }
+  .card.tbd:hover { opacity: 1; }
+  @keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* Card header — always visible, clickable */
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 24px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+  .card-head::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0; width: 3px;
+  }
+  .card.ai .card-head::before { background: var(--blue); }
+  .card.chem .card-head::before { background: var(--green); }
+
+  .chevron {
+    width: 20px; height: 20px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s ease;
+    color: var(--text-3);
+  }
+  .card.open .chevron { transform: rotate(90deg); }
+
+  .avatar-sm {
+    width: 34px; height: 34px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600; flex-shrink: 0;
+  }
+  .ai .avatar-sm { background: var(--blue-bg); color: var(--blue); }
+  .chem .avatar-sm { background: var(--green-bg); color: var(--green); }
+
+  .head-info { flex: 1; min-width: 0; }
+  .head-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .head-thesis { font-size: 12px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+
+  .head-badges { display: flex; gap: 6px; flex-shrink: 0; margin-left: 12px; }
+  .badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.03em;
+    padding: 4px 10px; border-radius: 100px; text-transform: uppercase;
+  }
+  .badge.wk { background: var(--gray-bg); color: var(--text-2); font-family: 'JetBrains Mono', monospace; text-transform: none; }
+  .badge.approved { background: var(--green-bg); color: var(--green); }
+  .badge.pending { background: var(--orange-bg); color: var(--orange); }
+  .badge.tbd { background: var(--gray-bg); color: var(--text-3); }
+  .badge.has-blocker { background: var(--red-bg); color: var(--red); }
+
+  /* Card body — collapsible */
+  .card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .card.open .card-body { max-height: 600px; }
+
+  .body-inner {
+    padding: 0 24px 22px 24px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 28px;
+    padding-top: 18px;
+  }
+  .field-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--text-3); margin-bottom: 5px;
+  }
+  .field-val { font-size: 13px; color: var(--text-1); line-height: 1.5; }
+  .field-val.empty { color: var(--text-3); font-style: italic; }
+
+  .blocker-bar {
+    margin-top: 16px;
+    padding: 10px 14px;
+    border-radius: var(--r-sm);
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .blocker-bar.has {
+    background: var(--red-bg);
+    color: var(--red);
+    border-left: 3px solid var(--red);
+  }
+  .blocker-bar.clear {
+    color: var(--text-3);
+    font-size: 12px;
+    padding: 6px 0 0;
+    font-weight: 400;
+  }
+
+  .links-row {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px;
+  }
+  .link-tag {
+    font-size: 11px; font-weight: 500;
+    color: var(--blue);
+    background: var(--blue-bg);
+    padding: 3px 10px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .link-tag:hover { background: var(--blue); color: #fff; }
+
+  .tbd-msg {
+    padding: 16px 24px 20px;
+    border-top: 1px solid var(--border-light);
+    font-size: 13px;
+    color: var(--text-3);
+    font-style: italic;
+  }
+
+  /* ── EXPAND ALL ── */
+  .expand-all {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: inherit; font-size: 12px; font-weight: 500;
+    color: var(--text-2); background: none; border: none;
+    cursor: pointer; padding: 6px 0; margin-bottom: 16px;
+  }
+  .expand-all:hover { color: var(--text-1); }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 48px;
+    padding: 24px;
+    border: 1px dashed var(--border);
+    border-radius: var(--r);
+    background: var(--surface);
+  }
+  .footer-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin-bottom: 10px; }
+  .footer p { font-size: 12px; color: var(--text-2); line-height: 1.7; }
+  .footer code {
+    background: var(--gray-bg); padding: 1px 6px; border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .fields { grid-template-columns: 1fr; }
+    .head-badges { flex-direction: column; gap: 4px; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .toolbar { flex-direction: column; align-items: flex-start; }
+    .card-head { padding: 14px 16px; gap: 10px; }
+    .body-inner { padding: 0 16px 18px; }
+    .head-thesis { display: none; }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; }
+    .card-body { max-height: none !important; }
+    .filters, .expand-all, .footer { display: none; }
+    .card { break-inside: avoid; border: 1px solid #ddd; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand"><span class="brand-dot"></span> Aquadviser</div>
+    <h1>MS Thesis 2026 <span class="light">Tracker</span></h1>
+    <p class="subtitle">One view. All students. Under 5 minutes. Weekly status for the combined AI + Chemistry internship program.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- STATS -->
+  <div class="stats" id="stats"></div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot ai"></span> ⚡ AI / Software</div>
+      <div class="legend-item"><span class="legend-dot chem"></span> ⚗️ Chemistry / Water</div>
+      <div class="legend-item"><span style="color:var(--red)">●</span> Blocker</div>
+    </div>
+    <div class="filters">
+      <button class="fbtn on" onclick="filter('all',this)">All</button>
+      <button class="fbtn" onclick="filter('ai',this)">⚡ AI</button>
+      <button class="fbtn" onclick="filter('chem',this)">⚗️ Chem</button>
+      <button class="fbtn" onclick="filter('blocker',this)">🔴 Blockers</button>
+    </div>
+  </div>
+
+  <!-- EXPAND TOGGLE -->
+  <button class="expand-all" id="expandBtn" onclick="toggleAll()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    <span id="expandLabel">Expand all</span>
+  </button>
+
+  <!-- AI TRACK -->
+  <div class="track-section" data-track="ai">
+    <div class="track-header">
+      <div class="track-icon ai">⚡</div>
+      <div class="track-title">AI Engineering Track</div>
+    </div>
+    <div id="aiCards"></div>
+  </div>
+
+  <!-- CHEM TRACK -->
+  <div class="track-section" data-track="chem">
+    <div class="track-header">
+      <div class="track-icon chem">⚗️</div>
+      <div class="track-title">Chemical Engineering Track</div>
+    </div>
+    <div id="chemCards"></div>
+  </div>
+
+  <!-- SCHEMA REFERENCE -->
+  <div class="footer">
+    <div class="footer-title">📐 Notion Database Schema</div>
+    <p>
+      Properties: <code>Thesis Title</code> <code>Owner</code> <code>Track</code> (AI ⚡ / Chem ⚗️) <code>Week #</code> <code>This Week Objective</code> <code>Work Done</code> <code>Blocker</code> <code>Next Week Plan</code> <code>Links</code> <code>Review Status</code> (Approved 🟢 / Pending 🟡 / TBD ⚫)<br><br>
+      Recommended views: <strong>Table</strong> grouped by Track · <strong>Board</strong> by Review Status · <strong>Calendar</strong> by Week
+    </p>
+  </div>
+
+</div>
+
+<script>
+const DATA = [
+  {
+    name: "Chayma Alabdi", track: "ai", symbol: "⚡",
+    thesis: "Data ingestion & tag classification pipeline for plant datasets",
+    week: 3, status: "approved",
+    objective: "Build CSV/JSON ingestion module with auto-tag detection",
+    done: "Completed schema parser for DuPont & Hydranautics formats. Unit tests passing.",
+    blocker: "",
+    next: "Integrate tag classification model v1. Deploy to staging.",
+    links: ["GitHub Repo", "Schema Doc"]
+  },
+  {
+    name: "Abderrahmane Dbaibigh", track: "ai", symbol: "⚡",
+    thesis: "Self-hosted AI sales agent with human approval before sending",
+    week: 3, status: "pending",
+    objective: "Set up LLM orchestration layer with approval queue",
+    done: "Deployed local LLM. Built basic prompt chain for outreach drafts.",
+    blocker: "Waiting on CRM API credentials from admin",
+    next: "Wire approval UI and email sending module.",
+    links: ["GitHub Repo"]
+  },
+  {
+    name: "Soukaïna Lgrini", track: "ai", symbol: "⚡",
+    thesis: "RO modeling & interactive design logic — pressure, recovery, energy",
+    week: 3, status: "approved",
+    objective: "Implement core thermodynamic equations in Python module",
+    done: "Pressure-drop and recovery models validated against DuPont ROSA.",
+    blocker: "",
+    next: "Add energy consumption model. Start API layer.",
+    links: ["GitHub Repo", "Validation Report"]
+  },
+  {
+    name: "Oussama El Azzouzi", track: "ai", symbol: "⚡",
+    thesis: "Dynamic reverse-engineering RO sandbox — real-time input/output variation",
+    week: 3, status: "pending",
+    objective: "Build inverse calculation engine from output specs to inputs",
+    done: "Reverse solver prototype working for single-stage systems.",
+    blocker: "Need multi-stage RO reference data from chemical team",
+    next: "Extend solver to 2-stage. Add constraint validation.",
+    links: ["GitHub Repo"]
+  },
+  {
+    name: "Soufiane Ziade", track: "ai", symbol: "⚡",
+    thesis: "RO interactive sandbox — simulator-backed exploration tool",
+    week: 3, status: "approved",
+    objective: "Design UI wireframes and connect to simulation backend",
+    done: "Wireframes approved. REST API scaffolding done.",
+    blocker: "",
+    next: "Build React dashboard with live parameter sliders.",
+    links: ["Figma", "GitHub Repo"]
+  },
+  {
+    name: "Chemical Eng. Student 1", track: "chem", symbol: "⚗️",
+    thesis: "Pretreatment chemistry & water quality analysis",
+    week: null, status: "tbd", tbd: true,
+    objective: "", done: "", blocker: "", next: "", links: []
+  },
+  {
+    name: "Chemical Eng. Student 2", track: "chem", symbol: "⚗️",
+    thesis: "Membrane fouling & cleaning protocols",
+    week: null, status: "tbd", tbd: true,
+    objective: "", done: "", blocker: "", next: "", links: []
+  },
+  {
+    name: "Chemical Eng. Student 3", track: "chem", symbol: "⚗️",
+    thesis: "Feed water characterization for AI model training",
+    week: null, status: "tbd", tbd: true,
+    objective: "", done: "", blocker: "", next: "", links: []
+  }
+];
+
+// ── RENDER ──
+function renderStats() {
+  const b = DATA.filter(s => s.blocker).length;
+  const p = DATA.filter(s => s.status === 'pending').length;
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="stat-num">${DATA.length}</div><div class="stat-label">Students</div></div>
+    <div class="stat"><div class="stat-num">${DATA.filter(s=>s.track==='ai').length}</div><div class="stat-label">⚡ AI</div></div>
+    <div class="stat"><div class="stat-num">${DATA.filter(s=>s.track==='chem').length}</div><div class="stat-label">⚗️ Chemistry</div></div>
+    <div class="stat ${b?'alert':''}"><div class="stat-num">${b}</div><div class="stat-label">Blockers</div></div>
+    <div class="stat"><div class="stat-num">${p}</div><div class="stat-label">Pending</div></div>
+    <div class="stat"><div class="stat-num">${DATA.filter(s=>s.status==='approved').length}</div><div class="stat-label">Approved</div></div>
+  `;
+}
+
+function card(s, i) {
+  const st = s.status === 'approved' ? '<span class="badge approved">Approved</span>'
+           : s.status === 'pending' ? '<span class="badge pending">Pending</span>'
+           : '<span class="badge tbd">TBD</span>';
+  const bl = s.blocker ? '<span class="badge has-blocker">Blocker</span>' : '';
+
+  return `
+  <div class="card ${s.track} ${s.tbd?'tbd':''}" data-track="${s.track}" data-blocker="${s.blocker?1:0}" style="animation-delay:${i*0.04}s">
+    <div class="card-head" onclick="toggle(this)">
+      <span class="chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></span>
+      <div class="avatar-sm">${s.symbol}</div>
+      <div class="head-info">
+        <div class="head-name">${s.name}</div>
+        <div class="head-thesis">${s.thesis}</div>
+      </div>
+      <div class="head-badges">
+        ${s.week ? `<span class="badge wk">W${s.week}</span>` : ''}
+        ${bl}${st}
+      </div>
+    </div>
+    <div class="card-body">
+      ${s.tbd ? `<div class="tbd-msg">💬 Awaiting student confirmation and thesis topic assignment.</div>` : `
+      <div class="body-inner">
+        <div class="fields">
+          <div><div class="field-label">This Week Objective</div><div class="field-val">${s.objective||'<span class="empty">—</span>'}</div></div>
+          <div><div class="field-label">Work Done</div><div class="field-val">${s.done||'<span class="empty">—</span>'}</div></div>
+          <div><div class="field-label">Next Week Plan</div><div class="field-val">${s.next||'<span class="empty">—</span>'}</div></div>
+          <div>
+            <div class="field-label">Links</div>
+            ${s.links.length ? `<div class="links-row">${s.links.map(l=>`<a href="#" class="link-tag">${l}</a>`).join('')}</div>` : '<div class="field-val empty">—</div>'}
+          </div>
+        </div>
+        ${s.blocker
+          ? `<div class="blocker-bar has">⚠️ ${s.blocker}</div>`
+          : `<div class="blocker-bar clear">✅ No blockers</div>`
+        }
+      </div>`}
+    </div>
+  </div>`;
+}
+
+function render() {
+  document.getElementById('aiCards').innerHTML = DATA.filter(s=>s.track==='ai').map((s,i)=>card(s,i)).join('');
+  document.getElementById('chemCards').innerHTML = DATA.filter(s=>s.track==='chem').map((s,i)=>card(s,i+5)).join('');
+}
+
+// ── INTERACTIONS ──
+function toggle(head) {
+  head.closest('.card').classList.toggle('open');
+}
+
+let allOpen = false;
+function toggleAll() {
+  allOpen = !allOpen;
+  document.querySelectorAll('.card:not(.hidden)').forEach(c => {
+    c.classList.toggle('open', allOpen);
+  });
+  document.getElementById('expandLabel').textContent = allOpen ? 'Collapse all' : 'Expand all';
+}
+
+function filter(type, btn) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+
+  document.querySelectorAll('.card').forEach(c => {
+    const t = c.dataset.track;
+    const b = c.dataset.blocker === '1';
+    let show = true;
+    if (type === 'ai') show = t === 'ai';
+    else if (type === 'chem') show = t === 'chem';
+    else if (type === 'blocker') show = b;
+    c.classList.toggle('hidden', !show);
+  });
+
+  // Show/hide track sections
+  document.querySelectorAll('.track-section').forEach(s => {
+    const t = s.dataset.track;
+    if (type === 'all') s.style.display = '';
+    else if (type === 'blocker') s.style.display = '';
+    else s.style.display = t === type ? '' : 'none';
+  });
+}
+
+// ── INIT ──
+renderStats();
+render();
+
+// Auto-open cards with blockers
+setTimeout(() => {
+  document.querySelectorAll('.card').forEach(c => {
+    if (c.dataset.blocker === '1') c.classList.add('open');
+  });
+}, 500);
+</script>
+
+</body>
+</html>

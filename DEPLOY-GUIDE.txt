@@ -1,0 +1,83 @@
+═══════════════════════════════════════════════════════
+ DEPLOY MS THESIS 2026 TRACKER TO GITHUB PAGES
+ Estimated time: 3 minutes
+═══════════════════════════════════════════════════════
+
+
+STEP 1 — Create the GitHub repo
+─────────────────────────────────
+1. Go to https://github.com/new
+2. Repository name:  ms-thesis-2026
+3. Set to Public (required for free GitHub Pages)
+4. Do NOT initialize with README (we'll push ours)
+5. Click "Create repository"
+
+
+STEP 2 — Push the files
+─────────────────────────
+Open your terminal and run these commands one by one:
+
+    cd ~/Downloads/ms-thesis-2026
+    git init
+    git add .
+    git commit -m "Initial tracker"
+    git branch -M main
+    git remote add origin https://github.com/YOUR_USERNAME/ms-thesis-2026.git
+    git push -u origin main
+
+Replace YOUR_USERNAME with your actual GitHub username.
+
+If you don't have git installed, you can also upload manually:
+  → On the repo page, click "uploading an existing file"
+  → Drag both index.html and README.md
+  → Click "Commit changes"
+
+
+STEP 3 — Enable GitHub Pages
+──────────────────────────────
+1. Go to your repo → Settings tab
+2. Left sidebar → Pages
+3. Source: "Deploy from a branch"
+4. Branch: main  /  Folder: / (root)
+5. Click Save
+6. Wait 1-2 minutes
+
+
+STEP 4 — Your live URL
+────────────────────────
+Your dashboard is now live at:
+
+    https://YOUR_USERNAME.github.io/ms-thesis-2026
+
+Share this link with students, partners, anyone.
+
+
+═══════════════════════════════════════════════════════
+ HOW TO UPDATE WEEKLY
+═══════════════════════════════════════════════════════
+
+Option A — Edit on GitHub directly:
+  1. Go to your repo → click index.html
+  2. Click the pencil icon (Edit)
+  3. Find the DATA array (search for "const DATA")
+  4. Update the fields: week, objective, done, blocker, next, status
+  5. Click "Commit changes"
+  6. Live site updates in ~1 minute
+
+Option B — Edit locally and push:
+  1. Edit index.html on your computer
+  2. git add . && git commit -m "Week 4 update" && git push
+
+
+═══════════════════════════════════════════════════════
+ CUSTOM DOMAIN (OPTIONAL)
+═══════════════════════════════════════════════════════
+
+If you want it at thesis.aquadviser.com:
+
+1. In repo Settings → Pages → Custom domain
+2. Enter: thesis.aquadviser.com
+3. Add a CNAME record in your DNS provider:
+     thesis.aquadviser.com → YOUR_USERNAME.github.io
+4. Check "Enforce HTTPS"
+5. Wait up to 24 hours for DNS propagation
